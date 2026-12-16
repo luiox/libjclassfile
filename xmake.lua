@@ -2,7 +2,7 @@
 --
 -- 依赖：
 --   - libca（luiox-repo git 直连包）：core/str 为运行依赖，test 供测试门面
---     （test_helper 头委托 ca::test）；版本锁固定 0.0.13，升级须显式换版。
+--     （test_helper 头委托 ca::test）；版本锁固定 0.0.17，升级须显式换版。
 --   - libjstr（luiox-repo git 直连包）：MUTF-8 字符串层。
 --   - gtest（xrepo，仅 --with_tests=y）。
 --
@@ -15,10 +15,12 @@ set_version("0.0.3")
 set_languages("cxx17")
 add_rules("mode.debug", "mode.release")
 
-LUIOX_LIBCA_VERSION = "0.0.13"
-add_requires("libca " .. LUIOX_LIBCA_VERSION, {configs = {modules = "core,str,log,crypto,zip,test"}})
-add_requires("libjstr 0.0.1")
-add_requireconfs("libjstr.libca", {version = LUIOX_LIBCA_VERSION})
+LUIOX_LIBCA_VERSION = "0.0.17"
+LUIOX_LIBCA_MODULES = "core,str,log,crypto,zip,test"
+add_requires("libca " .. LUIOX_LIBCA_VERSION, {configs = {modules = LUIOX_LIBCA_MODULES}})
+add_requires("libjstr 0.0.5")
+-- libjstr 的包词条给 libca 配的是 17 模块的超集，不覆盖的话链接图里会多出一个 libca 实例。
+add_requireconfs("libjstr.libca", {version = LUIOX_LIBCA_VERSION, configs = {modules = LUIOX_LIBCA_MODULES}, override = true})
 
 option("with_tests")
     set_default(false)

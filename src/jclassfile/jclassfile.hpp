@@ -1,7 +1,7 @@
 ﻿/// @file        jclassfile.hpp
 /// @author      canrad (1517807724@qq.com)
 /// @brief       libjclassfile 统一入口头文件
-/// @version     0.1
+/// @version     0.0.3
 /// @date        2026-06-11
 /// @copyright   Copyright (c) 2026
 ///
