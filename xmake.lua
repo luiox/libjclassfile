@@ -11,6 +11,7 @@
 -- 先执行：
 --   xmake repo --add luiox-repo https://github.com/luiox/luiox-repo.git
 
+set_version("0.0.3")
 set_languages("cxx17")
 add_rules("mode.debug", "mode.release")
 
